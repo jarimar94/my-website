@@ -10,6 +10,9 @@
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
   <title>Maeve’s Beauty — App</title>
+  <style>
+    .install-card{display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(720px,100%);margin:28px auto 0;padding:15px 17px;border:1px solid #e7cbd1;border-radius:5px;background:#fffdfa;text-align:left;box-shadow:0 9px 25px #4e17300a}.install-card strong,.install-card div>span{display:block}.install-card strong{color:#4a1a30;font:500 17px 'Playfair Display',Georgia,serif}.install-card div>span{margin-top:2px;color:#765e66;font-size:10px}.install-button{flex:0 0 auto;padding:11px 14px;border:1px solid #57162f;border-radius:3px;background:#57162f;color:#fff8f4;font:700 9px 'DM Sans',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.install-button:hover{background:#762542}.install-help{width:min(720px,100%);margin:8px auto 0;padding:13px 15px;border-left:2px solid #c58f6b;background:#fffdfa;color:#725c63;text-align:left;font-size:11px}.install-help strong{color:#57162f}@media(max-width:650px){.install-card{align-items:flex-start;flex-direction:column;margin-top:22px}.install-button{width:100%;text-align:center}.install-help{font-size:12px}}
+  </style>
 </head>
 <body>
   <header class="app-header wrap">
@@ -21,6 +24,11 @@
       <p class="eyebrow">Welcome to your little beauty stop</p>
       <h1>Book your glow.<br><em>Order your chill.</em></h1>
       <p class="intro-copy">Choose what you’d like to do and send your request straight through WhatsApp.</p>
+      <div class="install-card">
+        <div><strong>Keep Maeve’s Beauty close</strong><span>Add the app icon to your phone for quick access.</span></div>
+        <button class="install-button" id="installApp" type="button">Add to phone</button>
+      </div>
+      <div class="install-help" id="installHelp" hidden role="status" aria-live="polite"></div>
       <div class="app-choices">
         <a class="choice-card choice-booking" href="booking.html">
           <span class="choice-number">01</span><span class="choice-icon" aria-hidden="true">✧</span>
@@ -36,5 +44,31 @@
   </main>
   <footer class="app-footer"><a href="../">Back to Maeve’s Beauty website ↗</a><small>Maeve’s Beauty · Oranjestad, Aruba</small></footer>
   <script src="app.js"></script>
+  <script>
+    let installPrompt;
+    const installButton = document.querySelector('#installApp');
+    const installHelp = document.querySelector('#installHelp');
+    window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; });
+    installButton.addEventListener('click', async () => {
+      installHelp.hidden = false;
+      const ua = navigator.userAgent;
+      const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (ios) {
+        const otherIOSBrowser = /crios|fxios|edgios/i.test(ua);
+        installHelp.innerHTML = otherIOSBrowser
+          ? 'First open this page in <strong>Safari</strong>. Tap <strong>Share</strong> (the square with an up arrow), scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.'
+          : 'In Safari, tap <strong>Share</strong> (the square with an up arrow), scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>. The icon will appear on your phone.';
+        return;
+      }
+      if (installPrompt) {
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        installHelp.textContent = 'You can open Maeve’s Beauty from the new icon on your phone.';
+      } else {
+        installHelp.innerHTML = 'Tap your browser menu <strong>⋮</strong>, then choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.';
+      }
+    });
+  </script>
 </body>
 </html>
