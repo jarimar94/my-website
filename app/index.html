@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <title>Maeve’s Beauty — App</title>
   <style>
-    .install-card{display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(720px,100%);margin:28px auto 0;padding:15px 17px;border:1px solid #e7cbd1;border-radius:5px;background:#fffdfa;text-align:left;box-shadow:0 9px 25px #4e17300a}.install-card strong,.install-card div>span{display:block}.install-card strong{color:#4a1a30;font:500 17px 'Playfair Display',Georgia,serif}.install-card div>span{margin-top:2px;color:#765e66;font-size:10px}.install-button{flex:0 0 auto;padding:11px 14px;border:1px solid #57162f;border-radius:3px;background:#57162f;color:#fff8f4;font:700 9px 'DM Sans',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.install-button:hover{background:#762542}.install-help{width:min(720px,100%);margin:8px auto 0;padding:13px 15px;border-left:2px solid #c58f6b;background:#fffdfa;color:#725c63;text-align:left;font-size:11px}.install-help strong{color:#57162f}@media(max-width:650px){.install-card{align-items:flex-start;flex-direction:column;margin-top:22px}.install-button{width:100%;text-align:center}.install-help{font-size:12px}}
+    .install-card{display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(720px,100%);margin:28px auto 0;padding:15px 17px;border:1px solid #e7cbd1;border-radius:5px;background:#fffdfa;text-align:left;box-shadow:0 9px 25px #4e17300a}.install-card strong,.install-card div>span{display:block}.install-card strong{color:#4a1a30;font:500 17px 'Playfair Display',Georgia,serif}.install-card div>span{margin-top:2px;color:#765e66;font-size:10px}.install-button{flex:0 0 auto;padding:11px 14px;border:1px solid #57162f;border-radius:3px;background:#57162f;color:#fff8f4;font:700 9px 'DM Sans',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.install-button:hover{background:#762542}.install-help{width:min(720px,100%);margin:8px auto 0;padding:13px 15px;border-left:2px solid #c58f6b;background:#fffdfa;color:#725c63;text-align:left;font-size:11px}.install-help strong{color:#57162f}.install-help ol{margin:8px 0 0;padding-left:20px}.install-help li{padding:3px 0}@media(max-width:650px){.install-card{align-items:flex-start;flex-direction:column;margin-top:22px}.install-button{width:100%;text-align:center}.install-help{font-size:12px}}
   </style>
 </head>
 <body>
@@ -56,8 +56,8 @@
       if (ios) {
         const otherIOSBrowser = /crios|fxios|edgios/i.test(ua);
         installHelp.innerHTML = otherIOSBrowser
-          ? 'First open this page in <strong>Safari</strong>. Tap <strong>Share</strong> (the square with an up arrow), scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.'
-          : 'In Safari, tap <strong>Share</strong> (the square with an up arrow), scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>. The icon will appear on your phone.';
+          ? '<strong>Open Maeve’s Beauty in Safari first.</strong><ol><li>Tap Safari’s <strong>Share</strong> icon (square with an up arrow).</li><li>Scroll the menu and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> at the top right.</li></ol>'
+          : '<strong>Add Maeve’s Beauty to your iPhone</strong><ol><li>Tap Safari’s <strong>Share</strong> icon (square with an up arrow).</li><li>Scroll the menu and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> at the top right.</li></ol>';
         return;
       }
       if (installPrompt) {
