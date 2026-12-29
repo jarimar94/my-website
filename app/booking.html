@@ -16,49 +16,22 @@
   <main class="form-page wrap">
     <p class="eyebrow">Lashes · makeup · your moment</p><h1>Request<br><em>your glow.</em></h1>
     <p class="intro-copy">Send Maeve your preferred appointment details. She’ll check her calendar and email you to confirm an available time.</p>
-    <form class="request-form" id="booking-request-form" action="https://formspree.io/f/xzegogwq" method="POST">
+    <form class="request-form" id="booking-request-form" action="https://script.google.com/macros/s/AKfycbyKfJ8kLSMj8V41aI9CKZFmfmhfmGz2F-hgwZywTqVzCM3FlrHR3tQ1ffEtkll4rHJMOA/exec" method="POST" target="booking-response">
       <input type="hidden" name="_subject" value="New Maeve’s Beauty appointment request">
       <label>Your name<input name="name" autocomplete="name" required placeholder="Name"></label>
       <label>Your email<input name="email" type="email" autocomplete="email" required placeholder="Email address"></label>
       <label>Your phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="Phone number"></label>
       <label>What would you like to book?<select name="service" required><option value="" disabled selected>Choose a service</option><option>Classic lash set</option><option>Hybrid lash set</option><option>Volume lash set</option><option>Lash refill</option><option>Lash lift or tint</option><option>Makeup</option><option>Pedicure</option><option>Something else</option></select></label>
-      <div class="form-row"><label>Preferred date<input name="date" type="date"></label><label>Preferred time<input name="time" type="time"></label></div>
+      <div class="form-row"><label>Preferred date<input name="date" type="date" required></label><label>Preferred time<input name="time" type="time" required></label></div>
       <label>Anything you’d like Maeve to know?<textarea name="details" rows="4" placeholder="Your preferred look or a question"></textarea></label>
       <button class="primary-button" type="submit" id="booking-submit">Send booking request <span>↗</span></button>
       <p class="request-status success" id="booking-success" role="status" aria-live="polite" hidden>Your request has been sent. Your appointment is not booked yet; Maeve will email you after checking availability.</p>
       <p class="request-status error" id="booking-error" role="alert" aria-live="assertive" hidden>We couldn’t send your request right now. Please try again or contact Maeve directly.</p>
       <p class="form-privacy">A request does not reserve a time. Your appointment is confirmed only after Maeve emails you back.</p>
     </form>
+    <iframe name="booking-response" title="Booking request response" hidden></iframe>
   </main>
   <footer class="app-footer"><a href="../">Back to Maeve’s Beauty website ↗</a><small>Maeve’s Beauty · Oranjestad, Aruba</small></footer>
   <script src="app.js"></script>
-  <script>
-    const bookingForm = document.getElementById('booking-request-form');
-    const bookingSubmit = document.getElementById('booking-submit');
-    const bookingSuccess = document.getElementById('booking-success');
-    const bookingError = document.getElementById('booking-error');
-    bookingForm.addEventListener('submit', async event => {
-      event.preventDefault();
-      bookingSuccess.hidden = true;
-      bookingError.hidden = true;
-      bookingSubmit.disabled = true;
-      bookingSubmit.textContent = 'Sending request…';
-      try {
-        const response = await fetch(bookingForm.action, {
-          method: 'POST',
-          body: new FormData(bookingForm),
-          headers: { Accept: 'application/json' }
-        });
-        if (!response.ok) throw new Error('Request could not be sent');
-        bookingForm.reset();
-        bookingSuccess.hidden = false;
-      } catch (error) {
-        bookingError.hidden = false;
-      } finally {
-        bookingSubmit.disabled = false;
-        bookingSubmit.innerHTML = 'Send booking request <span>↗</span>';
-      }
-    });
-  </script>
 </body>
 </html>
