@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maeves-beauty-app-v3';
+const CACHE_NAME = 'maeves-beauty-app-v4';
 const APP_SHELL = [
   './', './index.html', './booking.html', './coffee.html',
   './style.css', './app.js', './manifest.json', './icon.svg'
