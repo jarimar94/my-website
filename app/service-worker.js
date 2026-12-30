@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maeves-beauty-app-v5';
+const CACHE_NAME = 'maeves-beauty-app-v6';
 const APP_SHELL = [
   './', './index.html', './booking.html', './coffee.html',
   './style.css', './app.js', './manifest.json', './icon.svg'
@@ -19,7 +19,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  const mustStayFresh = /\/(booking\.html|app\.js)$/.test(url.pathname);
+  const mustStayFresh = /\/(booking\.html|coffee\.html|app\.js)$/.test(url.pathname);
   if (mustStayFresh) {
     event.respondWith(fetch(event.request).then(response => {
       if (response.ok) {
