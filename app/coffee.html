@@ -9,17 +9,19 @@
   <header class="app-header wrap"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M✦</span><span>Maeve’s Beauty<small>YOUR BEAUTY MOMENT</small></span></a><a class="back-link" href="index.html">← App home</a></header>
   <main class="form-page wrap">
     <p class="eyebrow">A cool little something</p><h1>Your iced coffee,<br><em>your way.</em></h1>
-    <p class="intro-copy">Choose your drink and add any milk, flavor, sweetness, or extras you’d like. Maeve will email you to confirm your order.</p>
+    <p class="intro-copy">Choose your drink, make it yours, then select pickup or delivery. Maeve will email you to confirm.</p>
     <form class="request-form" id="coffee-order-form" action="https://script.google.com/macros/s/AKfycbyKfJ8kLSMj8V41aI9CKZFmfmhfmGz2F-hgwZywTqVzCM3FlrHR3tQ1ffEtkll4rHJMOA/exec" method="POST" target="coffee-response">
       <input type="hidden" name="orderType" value="coffee">
       <label>Your name<input name="name" autocomplete="name" required placeholder="Name"></label>
       <label>Your phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="Phone number"></label>
       <label>What would you like?<select name="coffee" required><option value="" disabled selected>Choose an option</option><option>Iced coffee</option><option>Iced latte</option><option>I’d like to ask about the coffee options</option></select></label>
-      <div class="form-row"><label>How many?<select name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Preferred pickup time<input name="pickup" type="time"></label></div>
-      <label>Milk, flavors, or extras<textarea name="details" rows="4" placeholder="Tell Maeve how you’d like your coffee"></textarea></label>
+      <div class="form-row"><label>How many?<select name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>Pickup or delivery?<select name="fulfillment" id="coffee-fulfillment" required><option value="Pickup">Pickup</option><option value="Delivery">Delivery</option></select></label></div>
+      <label id="delivery-address-wrap" hidden>Delivery address<input name="deliveryAddress" id="delivery-address" autocomplete="street-address" placeholder="Street, building, and apartment"></label>
+      <label>Preferred pickup or delivery time<input name="pickup" type="time"></label>
+      <label>Milk, flavors, or extras<textarea name="details" id="coffee-details" rows="4" placeholder="Tell Maeve how you’d like your coffee"></textarea></label>
       <button class="primary-button" type="submit" id="coffee-submit">Send coffee order <span>↗</span></button>
       <p class="form-status" id="coffee-status" role="status" aria-live="polite" hidden></p>
-      <p class="form-privacy">Maeve receives your order by email and replies to confirm pickup. Coffee orders are not added to the calendar.</p>
+      <p class="form-privacy">Maeve receives your order by email and replies to confirm pickup or delivery. Coffee orders are not added to the calendar.</p>
     </form>
     <iframe name="coffee-response" title="Coffee order response" hidden></iframe>
   </main>
@@ -30,7 +32,17 @@
     const coffeeFrame = document.querySelector('iframe[name="coffee-response"]');
     const coffeeStatus = document.querySelector('#coffee-status');
     const coffeeSubmit = document.querySelector('#coffee-submit');
+    const fulfillment = document.querySelector('#coffee-fulfillment');
+    const addressWrap = document.querySelector('#delivery-address-wrap');
+    const addressInput = document.querySelector('#delivery-address');
+    const detailsInput = document.querySelector('#coffee-details');
+    fulfillment.addEventListener('change', () => {
+      const isDelivery = fulfillment.value === 'Delivery';
+      addressWrap.hidden = !isDelivery;
+      addressInput.required = isDelivery;
+    });
     coffeeForm.addEventListener('submit', () => {
+      if (fulfillment.value === 'Delivery') detailsInput.value = 'Delivery address: ' + addressInput.value + (detailsInput.value ? '\n\n' + detailsInput.value : '');
       coffeeStatus.hidden = true;
       coffeeSubmit.disabled = true;
       coffeeSubmit.textContent = 'Sending order…';
